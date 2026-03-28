@@ -27,24 +27,23 @@ This is still a hot wallet. The point is operational isolation, not cold storage
 
 ## Install
 
-Fast local bootstrap:
+One-command bootstrap:
 
 ```bash
-cd /Users/native/Downloads/wildaddy
-./scripts/install.sh
+curl -fsSL https://raw.githubusercontent.com/nativ3ai/wildaddy/main/scripts/install.sh | bash
 ```
 
 Wallet + relay bootstrap:
 
 ```bash
-cd /Users/native/Downloads/wildaddy
-./scripts/install.sh --install-relay
+curl -fsSL https://raw.githubusercontent.com/nativ3ai/wildaddy/main/scripts/install.sh | bash -s -- --install-relay
 ```
 
 Manual install:
 
 ```bash
-cd /Users/native/Downloads/wildaddy
+git clone https://github.com/nativ3ai/wildaddy.git
+cd wildaddy
 npm install
 npm link
 ```
@@ -212,25 +211,6 @@ Later, a WildMesh node can advertise:
 - preferred settlement rail
 - accepted token
 - quote/receipt flow
-
-## Feasibility boundary: claim later without a wallet
-
-This is feasible only if the recipient identity is stable and on-chain verifiable.
-
-A workable future design is:
-
-1. sender escrows funds to a contract keyed by a stable WildMesh recipient identity
-2. recipient later proves control of that identity
-3. recipient binds that identity to a newly generated payout wallet
-4. escrow releases funds
-
-The blocker today is that WildMesh peer identity is not yet exposed as an EVM-verifiable claim primitive. Without that, a fully decentralized `pay now, create wallet later, claim later` flow is not trustworthy enough.
-
-So Wildaddy v0.1 does the practical thing first:
-
-- create the agent wallet up front
-- fund it directly
-- use it for payment and settlement immediately
 
 ## Positioning
 

@@ -27,6 +27,7 @@ Options:
 Examples:
   ./scripts/install.sh
   ./scripts/install.sh --install-relay
+  curl -fsSL https://raw.githubusercontent.com/nativ3ai/wildaddy/main/scripts/install.sh | bash
   ./scripts/install.sh --chain base --network mainnet --rpc-url https://base-mainnet.g.alchemy.com/v2/XXX
 EOF
 }
@@ -69,6 +70,24 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+REPO_URL="https://github.com/nativ3ai/wildaddy.git"
+WORKDIR="$(pwd)"
+TEMP_CLONE=""
+
+if [[ ! -f "$WORKDIR/package.json" ]] || ! grep -q '"name": "wildaddy"' "$WORKDIR/package.json"; then
+  TEMP_CLONE="$(mktemp -d)"
+  git clone --depth 1 "$REPO_URL" "$TEMP_CLONE/wildaddy"
+  WORKDIR="$TEMP_CLONE/wildaddy"
+fi
+
+cleanup() {
+  if [[ -n "$TEMP_CLONE" ]] && [[ -d "$TEMP_CLONE" ]]; then
+    rm -rf "$TEMP_CLONE"
+  fi
+}
+trap cleanup EXIT
+
+cd "$WORKDIR"
 npm install
 npm link
 

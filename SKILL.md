@@ -50,6 +50,6 @@ testnet-oriented by default, so do not guess mainnet Circle parameters.
 
 ## Important boundary
 
-Wildaddy does not yet implement decentralized walletless later-claim escrow against WildMesh identity.
+Wildaddy assumes the agent wallet exists before funds or settlement flows are routed to it.
 
-That requires an on-chain-verifiable WildMesh recipient identity, which is a separate protocol design problem.
+Use `wildaddy setup` first, then fund the resulting address directly.

@@ -15,4 +15,4 @@ It does not try to become:
 - a DeFi platform
 - a replacement for WildMesh trust and coordination
 
-The walletless later-claim pattern should be built only after WildMesh exposes a stable identity that smart contracts can verify directly.
+Wildaddy assumes the agent wallet is created up front and then funded directly.
