@@ -1,0 +1,33 @@
+{
+  "name": "wildaddy",
+  "version": "0.1.0",
+  "description": "Operational EVM wallet bootstrap and CCTP relay adapter for agents.",
+  "type": "module",
+  "bin": {
+    "wildaddy": "./bin/wildaddy.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "scripts/",
+    "references/",
+    "README.md",
+    "SKILL.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "agent",
+    "wallet",
+    "usdc",
+    "cctp",
+    "wildmesh"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.13.2"
+  }
+}
